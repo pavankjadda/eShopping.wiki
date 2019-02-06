@@ -1,3 +1,47 @@
-1. Follow instructions from [this article](https://medium.com/oneclicklabs-io/streaming-spring-boot-application-logs-to-elk-stack-part-1-a68bd7cccaeb) to setup LogStash, Elastic Search and Kibana 
+1. Download [Elastic Search](https://www.elastic.co/downloads/elasticsearch) and unzip it
+2. Start Elastic search with the following command and go to URL [http://localhost:9200](http://localhost:9200)
+```
+$ bin/elasticsearch
+```
+3. Download [LogStash](https://www.elastic.co/downloads/logstash) and unzip it
+4. Create `logstash-elk.conf` file with the following content and change the log file location and index based your settings
+```
+input {
+    file {
+        path => "/Users/pjadda/ELK-Stack/logback/*.log"
+        codec => "json"
+        type => "logback"
+    }
+}
+ 
+output {
+    if [type]=="logback" {
+         elasticsearch {
+             hosts => [ "localhost:9200" ]
+             index => "logstash"
+        }
+    }
+}
 
-2. Then follow below instruction to connect this to Spring Boot application
+```
+
+5. Start the logstash with the command
+```
+$ bin/logstash -f logstash-elk.conf
+```
+6. Download [Kibana](https://www.elastic.co/downloads/kibana) then unzip it, run it with the following command 
+```
+bin/kibana
+```
+7. Go to [http://localhost:5601](http://localhost:5601) to see Kibana UI
+8. Go to Spring Boot `application.yml` file and configure logging file location on the local machine
+```
+---------
+-------
+# Logging
+logging:
+  file: /Users/pjadda/ELK-Stack/logback/springsecuritydata.log
+```
+9. Restart the Spring Boot application to capture logs in the newly created file `springsecuritydata.log`
+10. Go to Kibana UI -> Management -> Create Index pattern -> Type index name (You should see the index name below)
+11. Go to Kibana UI  -> Dashboard to see Spring Boot log data, modify the filter to see data from past
