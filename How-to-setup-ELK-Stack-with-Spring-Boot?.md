@@ -34,10 +34,8 @@ $ bin/logstash -f logstash-elk.conf
 bin/kibana
 ```
 7. Go to [http://localhost:5601](http://localhost:5601) to see Kibana UI
-8. Go to Spring Boot `application.yml` file and configure logging file location on the local machine
+8. Go to Spring Boot `application.yml` file and add logging file location oproperties
 ```
----------
--------
 # Logging
 logging:
   file: /Users/pjadda/ELK-Stack/logback/springsecuritydata.log
