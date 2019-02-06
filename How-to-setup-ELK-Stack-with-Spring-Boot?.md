@@ -4,7 +4,7 @@
 $ bin/elasticsearch
 ```
 3. Download [LogStash](https://www.elastic.co/downloads/logstash) and unzip it
-4. Create `logstash-elk.conf` file with the following content and change the log file location and index based your settings
+4. Create `logstash-elk.conf` file on logstash home directory with the following content and change the log file location and index name based on your settings
 ```
 input {
     file {
